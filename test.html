@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test Bundle</title>
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; }
+    #root { display: flex; height: 100%; flex: 1; }
+  </style>
+</head>
+<body>
+  <div id="root">Loading...</div>
+  <script>
+    console.log('=== Starting bundle load test ===');
+    var startTime = Date.now();
+    
+    var script = document.createElement('script');
+    script.src = '/index.ts.bundle?platform=web&dev=true';
+    script.onload = function() {
+      console.log('Bundle loaded in ' + (Date.now() - startTime) + 'ms');
+    };
+    script.onerror = function(e) {
+      console.error('Bundle failed to load:', e);
+      document.getElementById('root').innerHTML = '<h1 style="color:red">Bundle failed to load</h1>';
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
